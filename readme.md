@@ -46,6 +46,8 @@ isSuperset(new Set([1, 2, 3]), new Set([1, 2]));
 
 ## API
 
+All operations use native Set equality: `NaN` equals `NaN`, signed zeros are equivalent, and objects are compared by identity. Neither input set is modified.
+
 ### union(setA, setB)
 
 Returns a new Set with all elements from both sets.
