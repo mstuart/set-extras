@@ -204,3 +204,28 @@ test("operations work with strings", (t) => {
   t.deepEqual([...difference(a, b)], ["apple"]);
   t.deepEqual([...symmetricDifference(a, b)].sort(), ["apple", "cherry"]);
 });
+
+test("operations preserve native Set equality and input membership", (t) => {
+  const shared = { value: 1 };
+  const distinct = { value: 1 };
+  const a = new Set([Number.NaN, 0, shared]);
+  const b = new Set([Number.NaN, -0, distinct]);
+
+  t.deepEqual([...union(a, b)], [Number.NaN, 0, shared, distinct]);
+  t.deepEqual([...intersection(a, b)], [Number.NaN, 0]);
+  t.deepEqual([...difference(a, b)], [shared]);
+  const symmetric = symmetricDifference(a, b);
+  t.is(symmetric.size, 2);
+  t.true(symmetric.has(shared));
+  t.true(symmetric.has(distinct));
+  t.false(isSubset(a, b));
+  t.false(isSuperset(a, b));
+  t.true(isSubset(new Set([Number.NaN, -0]), a));
+  t.true(isSuperset(a, new Set([Number.NaN, -0])));
+  t.is(a.size, 3);
+  t.is(b.size, 3);
+  t.true(a.has(shared));
+  t.false(a.has(distinct));
+  t.true(b.has(distinct));
+  t.false(b.has(shared));
+});
