@@ -51,18 +51,22 @@ All operations use native Set equality: `NaN` equals `NaN`, signed zeros are equ
 ### union(setA, setB)
 
 Returns a new Set with all elements from both sets.
+Elements from `setA` appear first in insertion order, followed by elements unique to `setB` in its insertion order.
 
 ### intersection(setA, setB)
 
 Returns a new Set with elements present in both sets.
+The result follows `setA`'s insertion order.
 
 ### difference(setA, setB)
 
 Returns a new Set with elements in `setA` but not in `setB`.
+The result follows `setA`'s insertion order.
 
 ### symmetricDifference(setA, setB)
 
 Returns a new Set with elements in either set but not both.
+Elements unique to `setA` appear first, followed by elements unique to `setB`, preserving insertion order within each group.
 
 ### isSubset(setA, setB)
 
