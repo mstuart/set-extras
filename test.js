@@ -205,6 +205,22 @@ test("operations work with strings", (t) => {
   t.deepEqual([...symmetricDifference(a, b)].sort(), ["apple", "cherry"]);
 });
 
+test("set-producing operations preserve documented insertion order", (t) => {
+  const a = new Set(["third", "shared", "first", "second"]);
+  const b = new Set(["second", "fourth", "shared", "zero"]);
+
+  t.deepEqual(
+    [...union(a, b)],
+    ["third", "shared", "first", "second", "fourth", "zero"]
+  );
+  t.deepEqual([...intersection(a, b)], ["shared", "second"]);
+  t.deepEqual([...difference(a, b)], ["third", "first"]);
+  t.deepEqual(
+    [...symmetricDifference(a, b)],
+    ["third", "first", "fourth", "zero"]
+  );
+});
+
 test("operations preserve native Set equality and input membership", (t) => {
   const shared = { value: 1 };
   const distinct = { value: 1 };
